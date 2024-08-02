@@ -1,0 +1,31 @@
+### 1， 拉取zookeeper镜像
+
+命令：docker pull zookeeper
+
+### 2，三台虚拟机分别创建/usr/docker/zk/conf 和 /usr/docker/zk/data目录
+
+命令：mkdir -p /usr/docker/zk/conf   /usr/docker/zk/data
+
+### 3，三台虚拟机/usr/docker/zk/conf下放zoo.cfg 
+
+1）创建文件：mkdir /usr/docker/zk/conf/zoo.cfg
+
+2）打开文件：vim /usr/docker/zk/conf/zoo.cfg
+
+3）文件内容如下（IP参照个人主机IP）
+
+clientPort=2181
+dataDir=/data
+dataLogDir=/data/log
+tickTime=2000
+initLimit=5
+syncLimit=2
+autopurge.snapRetainCount=3
+autopurge.purgeInterval=0
+maxClientCnxns=60
+server.0=172.20.3.81:2888:3888
+server.1=172.20.3.82:2888:3888
+server.2=172.20.3.84:2888:3888
+
+
+
